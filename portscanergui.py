@@ -6,30 +6,26 @@ import sys
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 
-# ---------------------------
-# Service Map (extend freely)
-# ---------------------------
+
 COMMON_PORTS = {
     21: 'FTP', 22: 'SSH', 23: 'Telnet', 25: 'SMTP', 53: 'DNS',
     80: 'HTTP', 110: 'POP3', 143: 'IMAP', 443: 'HTTPS',
     3306: 'MySQL', 3389: 'RDP', 5900: 'VNC', 8080: 'HTTP-Alt'
 }
 
-# ---------------------------
-# Scanner Worker
-# ---------------------------
+
 class PortScanner:
     def __init__(self, target, start_port, end_port, timeout=0.5, max_workers=500):
         self.target = target
         self.start_port = start_port
         self.end_port = end_port
-        self.timeout = timeout          # internal default
-        self.max_workers = max_workers  # internal default
+        self.timeout = timeout          
+        self.max_workers = max_workers  
         self._stop_event = threading.Event()
 
         self.total_ports = max(0, end_port - start_port + 1)
         self.scanned_count = 0
-        self.open_ports = []            # list[(port, service)]
+        self.open_ports = []            
         self._lock = threading.Lock()
         self.result_queue = queue.Queue()
 
@@ -82,9 +78,7 @@ class PortScanner:
         finally:
             sem.release()
 
-# ---------------------------
-# Tkinter GUI (minimal inputs)
-# ---------------------------
+
 class ScannerGUI(tk.Tk):
     def __init__(self):
         super().__init__()
@@ -100,7 +94,7 @@ class ScannerGUI(tk.Tk):
         self._build_ui()
 
     def _build_ui(self):
-        # --- Top Frame: Inputs (Only 3 fields) ---
+       
         frm_top = ttk.LabelFrame(self, text="Scan Settings")
         frm_top.pack(fill="x", padx=10, pady=10)
 
@@ -310,7 +304,7 @@ class ScannerGUI(tk.Tk):
                 self.btn_save.configure(state="normal")
 
 def main():
-    # Windows console nicety if launched from terminal
+    
     if sys.platform.startswith("win"):
         try:
             import ctypes
@@ -324,3 +318,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+

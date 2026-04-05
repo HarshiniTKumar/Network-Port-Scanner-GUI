@@ -1,42 +1,29 @@
-# Network Port Scanner GUI
+# Network Port Scanner - Minimal GUI
 
-A lightweight TCP port scanner with a graphical user interface built with Python and Tkinter.
+A simple Python-based port scanner with a Tkinter GUI.  
+This project allows users to scan a target host for open TCP ports within a specified range.
+
+---
 
 ## Features
+- Scan a target IP or hostname for open ports.
+- Common services mapped to well-known ports (FTP, SSH, HTTP, HTTPS, etc.).
+- Real-time progress updates with a progress bar.
+- Results displayed in a scrollable text area.
+- Save results to a `.txt` file.
+- Clear results and reset the scanner state.
+- Stop button to cancel scans mid-way.
 
-- **Simple 3-field interface** – enter a target host, start port, and end port
-- **Multi-threaded scanning** – up to 500 concurrent threads for fast results
-- **Service identification** – automatically labels well-known ports (FTP, SSH, HTTP, HTTPS, MySQL, RDP, etc.)
-- **Real-time progress** – progress bar and elapsed-time counter update live during a scan
-- **Stop at any time** – cancel a running scan gracefully
-- **Save results** – export discovered open ports to a `.txt` file
-- **Cross-platform** – runs on Windows, macOS, and Linux
+---
 
 ## Requirements
+- Python 3.7 or higher
+- Tkinter (included by default in most Python distributions)
+  - On Ubuntu/Debian: `sudo apt install python3-tk`
 
-- Python 3.7 or newer
-- Tkinter (included in the standard Python distribution; on Debian/Ubuntu install `python3-tk`)
+No external libraries are required.
 
-No third-party packages are required.
-
-## Installation
-
-```bash
-git clone https://github.com/techtrainer20/nmap_portscan_gui.git
-cd nmap_portscan_gui
-```
-
-## Usage
-
-```bash
-python portscanergui.py
-```
-
-1. Enter the **Target** – an IP address (e.g. `192.168.1.1`) or hostname (e.g. `scanme.nmap.org`).
-2. Set the **Start Port** and **End Port** (defaults: `1` – `1024`).
-3. Click **Start Scan**. Open ports appear in real time in the results pane.
-4. Click **Stop** to cancel a scan early.
-5. After a scan completes, click **Save Results** to write the open-port list to a text file.
+---
 
 ## Detected Services
 
@@ -68,10 +55,4 @@ nmap_portscan_gui/
 └── README.md
 ```
 
-## Disclaimer
 
-Use this tool only on hosts and networks you own or have explicit permission to scan. Unauthorized port scanning may be illegal in your jurisdiction.
-
-## License
-
-This project is released under the [MIT License](https://opensource.org/licenses/MIT).
